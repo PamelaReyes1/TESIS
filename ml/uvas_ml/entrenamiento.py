@@ -84,7 +84,7 @@ class Datos:
             return {k: tf.cast(v, tf.float32) for k, v in x.items()}, yy
         return ds.map(a_float, num_parallel_calls=tf.data.AUTOTUNE).batch(lote).prefetch(tf.data.AUTOTUNE)
 
-    def predecir(self, modelo, parte, lote=32, E=None, X=None):
+    def predecir(self, modelo, parte, lote=4, E=None, X=None):
         i = self.idx[parte]
         X = self.X[i] if X is None else X
         E = self.E[i] if E is None else E
@@ -166,7 +166,7 @@ def _entrenar_fase(tf, modelo, datos, carpeta, fase, epocas, lr, cfg, seed, clas
 
 
 def _verificar_carga(tf, ruta: Path, datos: Datos, referencia=None):
-    m = tf.keras.models.load_model(ruta)
+    m = tf.keras.models.load_model(ruta, compile=False)
     P = datos.predecir(m, "validation")
     if referencia is not None and not np.allclose(P, referencia, atol=1e-3):
         raise RuntimeError(f"El modelo guardado {ruta.name} no reproduce sus predicciones")
@@ -249,7 +249,10 @@ def entrenar_configuracion(cfg: Config, datos: Datos, arquitectura: str, modalid
     fase_sel = max(candidatos, key=candidatos.get)
     shutil.copy2(carpeta / f"mejor_{fase_sel}.keras", carpeta / "modelo_final.keras")
     modelo, Pv = _verificar_carga(tf, carpeta / "modelo_final.keras", datos)
-    _verificar_carga(tf, carpeta / "modelo_final.keras", datos, referencia=Pv)  # recarga reproducible
+    del modelo
+    tf.keras.backend.clear_session()
+    gc.collect()
+    modelo, _ = _verificar_carga(tf, carpeta / "modelo_final.keras", datos, referencia=Pv)
     tiempo = time.monotonic() - t0
     yv = datos.y[datos.idx["validation"]]
     gv = datos.df.grupo_evaluacion.to_numpy()[datos.idx["validation"]]
