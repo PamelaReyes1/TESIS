@@ -135,6 +135,19 @@ test('camara: distinta clave, JPEG sin credencial -> HTTP 401', async () => {
   assert.ok(rutas.has('POST /imagenes-subir')); // no se afecta la carga desde Ionic
 });
 
+test('inferencia: sin clave o con clave del sensor -> 401; con clave de camara pasa', async () => {
+  process.env.IOT_NODEMCU_KEY = CLAVE_SENSOR;
+  process.env.IOT_CAMARA_KEY = CLAVE_CAMARA;
+  const { rutas } = cargarServidorParaPruebas();
+  const post = rutas.get('POST /inferencia');
+  assert.ok(post);
+  const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0]);
+  assert.equal((await invocar(post, { body: jpeg })).status, 401);
+  assert.equal((await invocar(post, { headers: { 'x-device-key': CLAVE_SENSOR }, body: jpeg })).status, 401);
+  // Con la clave correcta supera la autenticacion; sin cuerpo responde 400.
+  assert.equal((await invocar(post, { headers: { 'x-device-key': CLAVE_CAMARA }, body: Buffer.alloc(0) })).status, 400);
+});
+
 test('sin secretos configurados: acceso IoT denegado (HTTP 503)', async () => {
   delete process.env.IOT_NODEMCU_KEY;
   delete process.env.IOT_CAMARA_KEY;

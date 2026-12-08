@@ -508,8 +508,12 @@ app.post('/imagenes-directa', validarCamara, express.raw({ type: 'image/jpeg', l
 // =====================================================
 // GENERAR SOLO INFERENCIA DE ML (SIN GUARDAR EN BD NI DISCO)
 // =====================================================
+// Ruta de pruebas: cada llamada consume ~30-75 s de CPU en FastAPI.
+// Exige la misma X-Device-Key de la camara (IOT_CAMARA_KEY) ANTES de leer
+// el cuerpo, para que nadie externo pueda saturar el servicio de IA.
 app.post(
     "/inferencia",
+    validarCamara,
     express.raw({ type: "image/jpeg", limit: "10mb" }),
     (req, res) => {
         if (!req.body || req.body.length === 0) {
