@@ -10,11 +10,18 @@ ETIQUETAS_NO_CLASE = ["Dudoso", "No contiene uvas", "Calidad insuficiente"]
 ESTADOS_VERIFICACION = ["provisional", "verificada_QC", "en_disputa", "descartada"]
 CAMARAS = ["ESP32-CAM_OV2640", "movil", "camara_externa"]
 ILUMINACION = ["natural_difusa", "natural_directa", "fluorescente", "led_blanca", "mixta", "baja"]
-SOPORTES = ["bandeja_gris_estandar", "mesa_linea_empaque", "caja_carton", "mano_con_guante", "malla_plastica", "otro"]
-FONDOS = ["neutro_gris", "linea_empaque", "cajas", "mixto", "otro"]
+SOPORTES = ["bandeja_gris_estandar", "mesa_linea_empaque", "caja_carton", "mano_con_guante", "malla_plastica",
+            "mesa_madera", "superficie_oscura", "otro"]
+# madera y oscuro: condiciones de las sesiones v3 (Alta/leve sobre madera, Sano en escena oscura). En v4 se usan
+# en la MISMA proporción para las tres clases, para romper la asociación fondo-clase hallada en la Fase 1.
+FONDOS = ["neutro_gris", "linea_empaque", "cajas", "madera", "oscuro", "mixto", "otro"]
 ANGULOS = ["superior_90", "oblicuo_45", "lateral_0"]
 LESION_VISIBLE = ["si", "no", "dudoso", ""]   # ¿se ve en ESTA foto el signo que justifica la clase del racimo?
-TIPOS_FOTO = ["dataset", "identificacion", "sincronizacion_reloj", "control_vacio"]
+# fondo_vacio: el fondo sin uvas (banco de fondos para aumento y para pruebas de fondo intercambiado).
+# referencia_color: tarjeta gris/blanca bajo la luz de la sesión (control de iluminación; nunca entra al dataset).
+# detalle_lesion: primer plano del signo de pudrición, para QC y para anotar máscaras de lesión (no entra al dataset).
+TIPOS_FOTO = ["dataset", "identificacion", "sincronizacion_reloj", "control_vacio", "fondo_vacio",
+              "referencia_color", "detalle_lesion"]
 FUENTES_TIMESTAMP = ["exif", "nombre_archivo", "manual", "servidor_bd", "fecha_modificacion_no_confiable"]
 
 PATRON_ID = {

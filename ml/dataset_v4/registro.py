@@ -248,6 +248,31 @@ class RegistroV4:
                  for p in sorted(Path(carpeta).iterdir()) if p.suffix.lower() in exts]
         return pd.DataFrame(filas)
 
+    def importar_desde_log(self, log_csv: str | Path, registrado_por: str = "",
+                           correccion_reloj_s: float = 0.0) -> pd.DataFrame:
+        """Registra las fotos de una sesión usando la bitácora de `captura_guiada.py`: cada foto con SUS
+        propios fondo, soporte, ángulo, distancia, cara y hora de captura (no los mismos para toda la carpeta).
+        Solo las fotos ligadas a un racimo (dataset, identificacion, detalle_lesion); las de sesión
+        (sincronización, control, fondo vacío, referencia de color) quedan en su carpeta y en la bitácora.
+        Idempotente: una foto ya registrada (mismo SHA-256) se omite y se informa."""
+        log = pd.read_csv(log_csv, dtype=str, keep_default_na=False)
+        log = log[(log.estado == "capturada") & (log.bunch_id != "")]
+        ya = set(self.capturas.sha256)
+        filas, omitidas = [], []
+        for r in log.itertuples(index=False):
+            if r.sha256 in ya:  # ya registrada, o repetida dentro de la bitácora (p. ej. fotograma viejo)
+                omitidas.append(r.archivo); continue
+            ya.add(r.sha256)
+            filas.append(self.registrar_foto(
+                r.archivo, r.bunch_id, soporte=r.soporte, fondo=r.fondo, distancia_cm=float(r.distancia_cm or 0),
+                angulo=r.angulo, cara_racimo=r.cara_racimo, tipo_foto=r.tipo_foto, fecha_hora=r.fecha_hora_captura,
+                correccion_reloj_s=correccion_reloj_s, observaciones=r.observaciones, registrado_por=registrado_por))
+        if omitidas:
+            print(f"{len(omitidas)} fotos omitidas por SHA-256 repetido (ya registradas o idénticas a otra de la "
+                  f"bitácora; revise si son fotogramas viejos): {[Path(o).name for o in omitidas[:5]]}")
+        print(f"Registradas: {len(filas)}")
+        return pd.DataFrame(filas)
+
     # ------------------------------------------------------------------ mediciones ambientales
     def asociar_mediciones(self, mediciones_csv: str | Path, max_desfase_s: float = 60.0,
                            correccion_reloj_bd_s: float = 0.0, columnas=("id_medicion", "temperatura", "humedad", "fecha_hora")):
@@ -317,8 +342,9 @@ def planificar_sesion(session_id: str, racimos: dict[str, list[str]], fotos_por_
     for k in range(fotos_por_racimo):
         fondo = "neutro_gris" if k < fotos_por_racimo - fotos_fondo_secundario else \
             fondos_secundarios[(k - (fotos_por_racimo - fotos_fondo_secundario)) % len(fondos_secundarios)]
-        soporte = "bandeja_gris_estandar" if fondo == "neutro_gris" else {"linea_empaque": "mesa_linea_empaque",
-                                                                          "cajas": "caja_carton"}.get(fondo, "otro")
+        soporte = "bandeja_gris_estandar" if fondo == "neutro_gris" else {
+            "linea_empaque": "mesa_linea_empaque", "cajas": "caja_carton", "madera": "mesa_madera",
+            "oscuro": "superficie_oscura"}.get(fondo, "otro")
         cond.append({"foto": k + 1, "fondo": fondo, "soporte": soporte, "angulo": angulos[k % len(angulos)],
                      "distancia_cm": distancias_cm[(k // len(angulos)) % len(distancias_cm)],
                      "cara_racimo": "A" if k % 2 == 0 else "B"})
