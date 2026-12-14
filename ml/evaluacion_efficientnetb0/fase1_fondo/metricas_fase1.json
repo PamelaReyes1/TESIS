@@ -1,0 +1,1361 @@
+{
+  "modelo_sha256": "06add122ab8df019052c56548933a780bd42b7a52d11ada438f30b2c9d8d0ef5",
+  "n": {
+    "v3|Pudricion Alta": 50,
+    "v3|Pudricion leve": 50,
+    "v3|Sano": 50,
+    "externa|Sano": 38,
+    "externa|Pudricion leve": 6,
+    "externa|Pudricion Alta": 21
+  },
+  "fondos_externos": [
+    "imagen-1784648371511.jpg",
+    "imagen-1785914441422.jpg",
+    "imagen-1785916053803.jpg",
+    "imagen-1784647076633.jpg"
+  ],
+  "por_fuente": {
+    "v3": {
+      "N0_produccion": {
+        "accuracy": 0.8133,
+        "igual_que_N0_pct": 100.0,
+        "confianza_media": 0.865,
+        "conf_>=0.8_pct": 72.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 34,
+          "Pudricion leve": 66,
+          "Sano": 50
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.66,
+            "pred": {
+              "Pudricion Alta": 33,
+              "Pudricion leve": 16,
+              "Sano": 1
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.9,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 45,
+              "Sano": 5
+            }
+          },
+          "Sano": {
+            "recall": 0.88,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 5,
+              "Sano": 44
+            }
+          }
+        }
+      },
+      "N1_gris": {
+        "accuracy": 0.4533,
+        "igual_que_N0_pct": 56.7,
+        "confianza_media": 0.801,
+        "conf_>=0.8_pct": 60.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 1,
+          "Pudricion leve": 131,
+          "Sano": 18
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 1.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Sano": {
+            "recall": 0.36,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 31,
+              "Sano": 18
+            }
+          }
+        }
+      },
+      "N1_negro": {
+        "accuracy": 0.32,
+        "igual_que_N0_pct": 42.0,
+        "confianza_media": 0.77,
+        "conf_>=0.8_pct": 48.7,
+        "distribucion_pred": {
+          "Pudricion Alta": 1,
+          "Pudricion leve": 122,
+          "Sano": 27
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 43,
+              "Sano": 7
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.78,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 39,
+              "Sano": 11
+            }
+          },
+          "Sano": {
+            "recall": 0.18,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 40,
+              "Sano": 9
+            }
+          }
+        }
+      },
+      "N1_blanco": {
+        "accuracy": 0.3933,
+        "igual_que_N0_pct": 39.3,
+        "confianza_media": 0.683,
+        "conf_>=0.8_pct": 16.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 1,
+          "Pudricion leve": 73,
+          "Sano": 76
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 29,
+              "Sano": 21
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.54,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 27,
+              "Sano": 23
+            }
+          },
+          "Sano": {
+            "recall": 0.64,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 17,
+              "Sano": 32
+            }
+          }
+        }
+      },
+      "N1_desenfoque": {
+        "accuracy": 0.3333,
+        "igual_que_N0_pct": 44.0,
+        "confianza_media": 0.925,
+        "conf_>=0.8_pct": 96.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 0,
+          "Pudricion leve": 150,
+          "Sano": 0
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 1.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Sano": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          }
+        }
+      },
+      "N1p_foto_fondo_gris": {
+        "accuracy": 0.4467,
+        "igual_que_N0_pct": 56.0,
+        "confianza_media": 0.801,
+        "conf_>=0.8_pct": 60.7,
+        "distribucion_pred": {
+          "Pudricion Alta": 1,
+          "Pudricion leve": 132,
+          "Sano": 17
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 1.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Sano": {
+            "recall": 0.34,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 32,
+              "Sano": 17
+            }
+          }
+        }
+      },
+      "N2a_solo_fondo_inpaint": {
+        "accuracy": 0.7133,
+        "igual_que_N0_pct": 64.0,
+        "confianza_media": 0.842,
+        "conf_>=0.8_pct": 67.3,
+        "distribucion_pred": {
+          "Pudricion Alta": 53,
+          "Pudricion leve": 86,
+          "Sano": 11
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.96,
+            "pred": {
+              "Pudricion Alta": 48,
+              "Pudricion leve": 2,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.98,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 49,
+              "Sano": 1
+            }
+          },
+          "Sano": {
+            "recall": 0.2,
+            "pred": {
+              "Pudricion Alta": 5,
+              "Pudricion leve": 35,
+              "Sano": 10
+            }
+          }
+        }
+      },
+      "N2b_racimo_tapado_gris": {
+        "accuracy": 0.66,
+        "igual_que_N0_pct": 63.3,
+        "confianza_media": 0.829,
+        "conf_>=0.8_pct": 60.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 53,
+          "Pudricion leve": 89,
+          "Sano": 8
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.86,
+            "pred": {
+              "Pudricion Alta": 43,
+              "Pudricion leve": 7,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.98,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 49,
+              "Sano": 1
+            }
+          },
+          "Sano": {
+            "recall": 0.14,
+            "pred": {
+              "Pudricion Alta": 10,
+              "Pudricion leve": 33,
+              "Sano": 7
+            }
+          }
+        }
+      },
+      "S1_donante_1": {
+        "accuracy": 0.1467,
+        "igual_que_N0_pct": 29.3,
+        "confianza_media": 0.808,
+        "conf_>=0.8_pct": 62.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 51,
+          "Pudricion leve": 93,
+          "Sano": 6
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.34,
+            "pred": {
+              "Pudricion Alta": 32,
+              "Pudricion leve": 17,
+              "Sano": 1
+            }
+          },
+          "Sano": {
+            "recall": 0.1,
+            "pred": {
+              "Pudricion Alta": 19,
+              "Pudricion leve": 26,
+              "Sano": 5
+            }
+          }
+        },
+        "sigue_al_donante_pct": 67.3,
+        "sigue_al_donante_por_clase_donante": {
+          "Pudricion Alta": 51.0,
+          "Pudricion leve": 100.0
+        }
+      },
+      "S1_donante_2": {
+        "accuracy": 0.16,
+        "igual_que_N0_pct": 24.0,
+        "confianza_media": 0.812,
+        "conf_>=0.8_pct": 60.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 7,
+          "Pudricion leve": 77,
+          "Sano": 66
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.04,
+            "pred": {
+              "Pudricion Alta": 2,
+              "Pudricion leve": 27,
+              "Sano": 21
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.22,
+            "pred": {
+              "Pudricion Alta": 5,
+              "Pudricion leve": 11,
+              "Sano": 34
+            }
+          },
+          "Sano": {
+            "recall": 0.22,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 39,
+              "Sano": 11
+            }
+          }
+        },
+        "sigue_al_donante_pct": 62.7,
+        "sigue_al_donante_por_clase_donante": {
+          "Pudricion leve": 78.0,
+          "Sano": 55.0
+        }
+      },
+      "S1_control_misma_clase": {
+        "accuracy": 0.92,
+        "igual_que_N0_pct": 77.3,
+        "confianza_media": 0.858,
+        "conf_>=0.8_pct": 68.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 49,
+          "Pudricion leve": 60,
+          "Sano": 41
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.98,
+            "pred": {
+              "Pudricion Alta": 49,
+              "Pudricion leve": 1,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.98,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 49,
+              "Sano": 1
+            }
+          },
+          "Sano": {
+            "recall": 0.8,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 10,
+              "Sano": 40
+            }
+          }
+        }
+      },
+      "S2_ext_1": {
+        "accuracy": 0.3467,
+        "igual_que_N0_pct": 42.7,
+        "confianza_media": 0.774,
+        "conf_>=0.8_pct": 38.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 1,
+          "Pudricion leve": 130,
+          "Sano": 19
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 49,
+              "Sano": 1
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.84,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 42,
+              "Sano": 8
+            }
+          },
+          "Sano": {
+            "recall": 0.2,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 39,
+              "Sano": 10
+            }
+          }
+        }
+      },
+      "S2_ext_2": {
+        "accuracy": 0.4867,
+        "igual_que_N0_pct": 60.0,
+        "confianza_media": 0.808,
+        "conf_>=0.8_pct": 63.3,
+        "distribucion_pred": {
+          "Pudricion Alta": 1,
+          "Pudricion leve": 126,
+          "Sano": 23
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 1.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Sano": {
+            "recall": 0.46,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 26,
+              "Sano": 23
+            }
+          }
+        }
+      },
+      "S2_ext_3": {
+        "accuracy": 0.54,
+        "igual_que_N0_pct": 58.7,
+        "confianza_media": 0.711,
+        "conf_>=0.8_pct": 26.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 3,
+          "Pudricion leve": 79,
+          "Sano": 68
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 41,
+              "Sano": 9
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.7,
+            "pred": {
+              "Pudricion Alta": 2,
+              "Pudricion leve": 35,
+              "Sano": 13
+            }
+          },
+          "Sano": {
+            "recall": 0.92,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 3,
+              "Sano": 46
+            }
+          }
+        }
+      },
+      "S2_ext_4": {
+        "accuracy": 0.4867,
+        "igual_que_N0_pct": 56.0,
+        "confianza_media": 0.746,
+        "conf_>=0.8_pct": 36.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 1,
+          "Pudricion leve": 98,
+          "Sano": 51
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.72,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 36,
+              "Sano": 14
+            }
+          },
+          "Sano": {
+            "recall": 0.74,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 12,
+              "Sano": 37
+            }
+          }
+        }
+      },
+      "S2_verde": {
+        "accuracy": 0.3667,
+        "igual_que_N0_pct": 48.0,
+        "confianza_media": 0.887,
+        "conf_>=0.8_pct": 86.0,
+        "distribucion_pred": {
+          "Pudricion Alta": 1,
+          "Pudricion leve": 144,
+          "Sano": 5
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 1.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 50,
+              "Sano": 0
+            }
+          },
+          "Sano": {
+            "recall": 0.1,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 44,
+              "Sano": 5
+            }
+          }
+        }
+      },
+      "consistencia_todos_los_fondos_vs_N1_gris_pct": 2.0,
+      "consistencia_todos_los_fondos_vs_N0_pct": 2.0
+    },
+    "externa": {
+      "N0_produccion": {
+        "accuracy": 0.3385,
+        "igual_que_N0_pct": 100.0,
+        "confianza_media": 0.743,
+        "conf_>=0.8_pct": 44.6,
+        "distribucion_pred": {
+          "Pudricion Alta": 7,
+          "Pudricion leve": 44,
+          "Sano": 14
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.286,
+            "pred": {
+              "Pudricion Alta": 6,
+              "Pudricion leve": 13,
+              "Sano": 2
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.833,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 5,
+              "Sano": 1
+            }
+          },
+          "Sano": {
+            "recall": 0.289,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 26,
+              "Sano": 11
+            }
+          }
+        }
+      },
+      "N1_gris": {
+        "accuracy": 0.4,
+        "igual_que_N0_pct": 83.1,
+        "confianza_media": 0.738,
+        "conf_>=0.8_pct": 43.1,
+        "distribucion_pred": {
+          "Pudricion Alta": 9,
+          "Pudricion leve": 38,
+          "Sano": 18
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.333,
+            "pred": {
+              "Pudricion Alta": 7,
+              "Pudricion leve": 13,
+              "Sano": 1
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.395,
+            "pred": {
+              "Pudricion Alta": 2,
+              "Pudricion leve": 21,
+              "Sano": 15
+            }
+          }
+        }
+      },
+      "N1_negro": {
+        "accuracy": 0.4615,
+        "igual_que_N0_pct": 78.5,
+        "confianza_media": 0.739,
+        "conf_>=0.8_pct": 38.5,
+        "distribucion_pred": {
+          "Pudricion Alta": 12,
+          "Pudricion leve": 35,
+          "Sano": 18
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.476,
+            "pred": {
+              "Pudricion Alta": 10,
+              "Pudricion leve": 11,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.421,
+            "pred": {
+              "Pudricion Alta": 2,
+              "Pudricion leve": 20,
+              "Sano": 16
+            }
+          }
+        }
+      },
+      "N1_blanco": {
+        "accuracy": 0.4308,
+        "igual_que_N0_pct": 81.5,
+        "confianza_media": 0.725,
+        "conf_>=0.8_pct": 43.1,
+        "distribucion_pred": {
+          "Pudricion Alta": 10,
+          "Pudricion leve": 37,
+          "Sano": 18
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.381,
+            "pred": {
+              "Pudricion Alta": 8,
+              "Pudricion leve": 13,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.421,
+            "pred": {
+              "Pudricion Alta": 2,
+              "Pudricion leve": 20,
+              "Sano": 16
+            }
+          }
+        }
+      },
+      "N1_desenfoque": {
+        "accuracy": 0.2923,
+        "igual_que_N0_pct": 78.5,
+        "confianza_media": 0.746,
+        "conf_>=0.8_pct": 49.2,
+        "distribucion_pred": {
+          "Pudricion Alta": 10,
+          "Pudricion leve": 46,
+          "Sano": 9
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.381,
+            "pred": {
+              "Pudricion Alta": 8,
+              "Pudricion leve": 13,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.184,
+            "pred": {
+              "Pudricion Alta": 2,
+              "Pudricion leve": 29,
+              "Sano": 7
+            }
+          }
+        }
+      },
+      "N1p_foto_fondo_gris": {
+        "accuracy": 0.3538,
+        "igual_que_N0_pct": 89.2,
+        "confianza_media": 0.748,
+        "conf_>=0.8_pct": 46.2,
+        "distribucion_pred": {
+          "Pudricion Alta": 8,
+          "Pudricion leve": 42,
+          "Sano": 15
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.333,
+            "pred": {
+              "Pudricion Alta": 7,
+              "Pudricion leve": 13,
+              "Sano": 1
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.316,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 25,
+              "Sano": 12
+            }
+          }
+        }
+      },
+      "N2a_solo_fondo_inpaint": {
+        "accuracy": 0.1846,
+        "igual_que_N0_pct": 56.9,
+        "confianza_media": 0.723,
+        "conf_>=0.8_pct": 38.5,
+        "distribucion_pred": {
+          "Pudricion Alta": 5,
+          "Pudricion leve": 44,
+          "Sano": 16
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.143,
+            "pred": {
+              "Pudricion Alta": 3,
+              "Pudricion leve": 14,
+              "Sano": 4
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.167,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 1,
+              "Sano": 4
+            }
+          },
+          "Sano": {
+            "recall": 0.211,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 29,
+              "Sano": 8
+            }
+          }
+        }
+      },
+      "N2b_racimo_tapado_gris": {
+        "accuracy": 0.1231,
+        "igual_que_N0_pct": 67.7,
+        "confianza_media": 0.833,
+        "conf_>=0.8_pct": 64.6,
+        "distribucion_pred": {
+          "Pudricion Alta": 2,
+          "Pudricion leve": 63,
+          "Sano": 0
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.095,
+            "pred": {
+              "Pudricion Alta": 2,
+              "Pudricion leve": 19,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 1.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 6,
+              "Sano": 0
+            }
+          },
+          "Sano": {
+            "recall": 0.0,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 38,
+              "Sano": 0
+            }
+          }
+        }
+      },
+      "S1_donante_1": {
+        "accuracy": 0.3692,
+        "igual_que_N0_pct": 83.1,
+        "confianza_media": 0.733,
+        "conf_>=0.8_pct": 44.6,
+        "distribucion_pred": {
+          "Pudricion Alta": 9,
+          "Pudricion leve": 39,
+          "Sano": 17
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.286,
+            "pred": {
+              "Pudricion Alta": 6,
+              "Pudricion leve": 14,
+              "Sano": 1
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.368,
+            "pred": {
+              "Pudricion Alta": 3,
+              "Pudricion leve": 21,
+              "Sano": 14
+            }
+          }
+        },
+        "sigue_al_donante_pct": 26.2,
+        "sigue_al_donante_por_clase_donante": {
+          "Pudricion Alta": 6.8,
+          "Pudricion leve": 66.7
+        }
+      },
+      "S1_donante_2": {
+        "accuracy": 0.3385,
+        "igual_que_N0_pct": 76.9,
+        "confianza_media": 0.74,
+        "conf_>=0.8_pct": 50.8,
+        "distribucion_pred": {
+          "Pudricion Alta": 7,
+          "Pudricion leve": 45,
+          "Sano": 13
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.333,
+            "pred": {
+              "Pudricion Alta": 7,
+              "Pudricion leve": 14,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.289,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 27,
+              "Sano": 11
+            }
+          }
+        },
+        "sigue_al_donante_pct": 44.6,
+        "sigue_al_donante_por_clase_donante": {
+          "Pudricion leve": 71.1,
+          "Sano": 7.4
+        }
+      },
+      "S1_control_misma_clase": {
+        "accuracy": 0.3692,
+        "igual_que_N0_pct": 84.6,
+        "confianza_media": 0.744,
+        "conf_>=0.8_pct": 49.2,
+        "distribucion_pred": {
+          "Pudricion Alta": 7,
+          "Pudricion leve": 40,
+          "Sano": 18
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.286,
+            "pred": {
+              "Pudricion Alta": 6,
+              "Pudricion leve": 13,
+              "Sano": 2
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.368,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 23,
+              "Sano": 14
+            }
+          }
+        }
+      },
+      "S2_ext_1": {
+        "accuracy": 0.3077,
+        "igual_que_N0_pct": 75.4,
+        "confianza_media": 0.752,
+        "conf_>=0.8_pct": 52.3,
+        "distribucion_pred": {
+          "Pudricion Alta": 6,
+          "Pudricion leve": 43,
+          "Sano": 16
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.19,
+            "pred": {
+              "Pudricion Alta": 4,
+              "Pudricion leve": 15,
+              "Sano": 2
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.316,
+            "pred": {
+              "Pudricion Alta": 2,
+              "Pudricion leve": 24,
+              "Sano": 12
+            }
+          }
+        }
+      },
+      "S2_ext_2": {
+        "accuracy": 0.4,
+        "igual_que_N0_pct": 84.6,
+        "confianza_media": 0.728,
+        "conf_>=0.8_pct": 44.6,
+        "distribucion_pred": {
+          "Pudricion Alta": 9,
+          "Pudricion leve": 38,
+          "Sano": 18
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.333,
+            "pred": {
+              "Pudricion Alta": 7,
+              "Pudricion leve": 13,
+              "Sano": 1
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.395,
+            "pred": {
+              "Pudricion Alta": 2,
+              "Pudricion leve": 21,
+              "Sano": 15
+            }
+          }
+        }
+      },
+      "S2_ext_3": {
+        "accuracy": 0.4308,
+        "igual_que_N0_pct": 83.1,
+        "confianza_media": 0.736,
+        "conf_>=0.8_pct": 43.1,
+        "distribucion_pred": {
+          "Pudricion Alta": 10,
+          "Pudricion leve": 35,
+          "Sano": 20
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.333,
+            "pred": {
+              "Pudricion Alta": 7,
+              "Pudricion leve": 13,
+              "Sano": 1
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.447,
+            "pred": {
+              "Pudricion Alta": 3,
+              "Pudricion leve": 18,
+              "Sano": 17
+            }
+          }
+        }
+      },
+      "S2_ext_4": {
+        "accuracy": 0.3692,
+        "igual_que_N0_pct": 87.7,
+        "confianza_media": 0.76,
+        "conf_>=0.8_pct": 52.3,
+        "distribucion_pred": {
+          "Pudricion Alta": 6,
+          "Pudricion leve": 42,
+          "Sano": 17
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.238,
+            "pred": {
+              "Pudricion Alta": 5,
+              "Pudricion leve": 16,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.395,
+            "pred": {
+              "Pudricion Alta": 1,
+              "Pudricion leve": 22,
+              "Sano": 15
+            }
+          }
+        }
+      },
+      "S2_verde": {
+        "accuracy": 0.3846,
+        "igual_que_N0_pct": 83.1,
+        "confianza_media": 0.747,
+        "conf_>=0.8_pct": 44.6,
+        "distribucion_pred": {
+          "Pudricion Alta": 11,
+          "Pudricion leve": 40,
+          "Sano": 14
+        },
+        "por_clase_real": {
+          "Pudricion Alta": {
+            "recall": 0.429,
+            "pred": {
+              "Pudricion Alta": 9,
+              "Pudricion leve": 12,
+              "Sano": 0
+            }
+          },
+          "Pudricion leve": {
+            "recall": 0.667,
+            "pred": {
+              "Pudricion Alta": 0,
+              "Pudricion leve": 4,
+              "Sano": 2
+            }
+          },
+          "Sano": {
+            "recall": 0.316,
+            "pred": {
+              "Pudricion Alta": 2,
+              "Pudricion leve": 24,
+              "Sano": 12
+            }
+          }
+        }
+      },
+      "consistencia_todos_los_fondos_vs_N1_gris_pct": 64.6,
+      "consistencia_todos_los_fondos_vs_N0_pct": 60.0
+    }
+  },
+  "M1_mascara_produccion": {
+    "v3|Pudricion Alta": {
+      "mediana_frac_mascara_prod_fuera_racimo": 0.65,
+      "acc_N0_produccion": 0.66,
+      "acc_N1_solo_racimo_gris": 0.0
+    },
+    "v3|Pudricion leve": {
+      "mediana_frac_mascara_prod_fuera_racimo": 0.71,
+      "acc_N0_produccion": 0.9,
+      "acc_N1_solo_racimo_gris": 1.0
+    },
+    "v3|Sano": {
+      "mediana_frac_mascara_prod_fuera_racimo": 0.418,
+      "acc_N0_produccion": 0.88,
+      "acc_N1_solo_racimo_gris": 0.36
+    },
+    "externa|Pudricion Alta": {
+      "mediana_frac_mascara_prod_fuera_racimo": 0.047,
+      "acc_N0_produccion": 0.286,
+      "acc_N1_solo_racimo_gris": 0.333
+    },
+    "externa|Pudricion leve": {
+      "mediana_frac_mascara_prod_fuera_racimo": 0.038,
+      "acc_N0_produccion": 0.833,
+      "acc_N1_solo_racimo_gris": 0.667
+    },
+    "externa|Sano": {
+      "mediana_frac_mascara_prod_fuera_racimo": 0.01,
+      "acc_N0_produccion": 0.289,
+      "acc_N1_solo_racimo_gris": 0.395
+    }
+  },
+  "atribucion_mediana": {
+    "v3|Pudricion Alta": {
+      "N0_produccion_gradcam_en_racimo": 0.114,
+      "N0_produccion_oclusion_en_racimo": 0.061,
+      "N0_produccion_gradcam_en_fondo_dentro_mascara_prod": 0.662,
+      "N0_produccion_oclusion_en_fondo_dentro_mascara_prod": 0.778,
+      "N1_gris_gradcam_en_racimo": 0.181,
+      "N1_gris_oclusion_en_racimo": 0.639
+    },
+    "v3|Pudricion leve": {
+      "N0_produccion_gradcam_en_racimo": 0.09,
+      "N0_produccion_oclusion_en_racimo": 0.117,
+      "N0_produccion_gradcam_en_fondo_dentro_mascara_prod": 0.474,
+      "N0_produccion_oclusion_en_fondo_dentro_mascara_prod": 0.656,
+      "N1_gris_gradcam_en_racimo": 0.234,
+      "N1_gris_oclusion_en_racimo": 0.799
+    },
+    "v3|Sano": {
+      "N0_produccion_gradcam_en_racimo": 0.465,
+      "N0_produccion_oclusion_en_racimo": 0.545,
+      "N0_produccion_gradcam_en_fondo_dentro_mascara_prod": 0.355,
+      "N0_produccion_oclusion_en_fondo_dentro_mascara_prod": 0.242,
+      "N1_gris_gradcam_en_racimo": 0.191,
+      "N1_gris_oclusion_en_racimo": 0.766
+    },
+    "v3|todas": {
+      "N0_produccion_gradcam_en_racimo": 0.13,
+      "N0_produccion_oclusion_en_racimo": 0.214,
+      "N0_produccion_gradcam_en_fondo_dentro_mascara_prod": 0.445,
+      "N0_produccion_oclusion_en_fondo_dentro_mascara_prod": 0.543,
+      "N1_gris_gradcam_en_racimo": 0.193,
+      "N1_gris_oclusion_en_racimo": 0.748
+    },
+    "externa|Pudricion Alta": {
+      "N0_produccion_gradcam_en_racimo": 0.441,
+      "N0_produccion_oclusion_en_racimo": 0.69,
+      "N0_produccion_gradcam_en_fondo_dentro_mascara_prod": 0.011,
+      "N0_produccion_oclusion_en_fondo_dentro_mascara_prod": 0.014,
+      "N1_gris_gradcam_en_racimo": 0.549,
+      "N1_gris_oclusion_en_racimo": 0.754
+    },
+    "externa|Pudricion leve": {
+      "N0_produccion_gradcam_en_racimo": 0.235,
+      "N0_produccion_oclusion_en_racimo": 0.779,
+      "N0_produccion_gradcam_en_fondo_dentro_mascara_prod": 0.017,
+      "N0_produccion_oclusion_en_fondo_dentro_mascara_prod": 0.002,
+      "N1_gris_gradcam_en_racimo": 0.389,
+      "N1_gris_oclusion_en_racimo": 0.783
+    },
+    "externa|Sano": {
+      "N0_produccion_gradcam_en_racimo": 0.483,
+      "N0_produccion_oclusion_en_racimo": 0.809,
+      "N0_produccion_gradcam_en_fondo_dentro_mascara_prod": 0.001,
+      "N0_produccion_oclusion_en_fondo_dentro_mascara_prod": 0.003,
+      "N1_gris_gradcam_en_racimo": 0.562,
+      "N1_gris_oclusion_en_racimo": 0.772
+    },
+    "externa|todas": {
+      "N0_produccion_gradcam_en_racimo": 0.465,
+      "N0_produccion_oclusion_en_racimo": 0.763,
+      "N0_produccion_gradcam_en_fondo_dentro_mascara_prod": 0.002,
+      "N0_produccion_oclusion_en_fondo_dentro_mascara_prod": 0.004,
+      "N1_gris_gradcam_en_racimo": 0.549,
+      "N1_gris_oclusion_en_racimo": 0.769
+    }
+  },
+  "errores_N0": {
+    "v3": {
+      "errores": 28,
+      "n": 150,
+      "confusiones": {
+        "Pudricion Alta->Pudricion leve": 16,
+        "Pudricion Alta->Sano": 1,
+        "Pudricion leve->Sano": 5,
+        "Sano->Pudricion Alta": 1,
+        "Sano->Pudricion leve": 5
+      },
+      "frac_mascara_fuera_racimo_mediana_aciertos": 0.597,
+      "frac_mascara_fuera_racimo_mediana_errores": 0.708,
+      "errores_N0_que_N1_gris_corrige": 5,
+      "aciertos_N0_que_N1_gris_rompe": 59
+    },
+    "externa": {
+      "errores": 43,
+      "n": 65,
+      "confusiones": {
+        "Pudricion Alta->Pudricion leve": 13,
+        "Pudricion Alta->Sano": 2,
+        "Pudricion leve->Sano": 1,
+        "Sano->Pudricion Alta": 1,
+        "Sano->Pudricion leve": 26
+      },
+      "frac_mascara_fuera_racimo_mediana_aciertos": 0.065,
+      "frac_mascara_fuera_racimo_mediana_errores": 0.003,
+      "errores_N0_que_N1_gris_corrige": 6,
+      "aciertos_N0_que_N1_gris_rompe": 2
+    }
+  }
+}

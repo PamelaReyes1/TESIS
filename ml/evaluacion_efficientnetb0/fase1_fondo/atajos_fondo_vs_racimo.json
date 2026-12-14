@@ -1,0 +1,82 @@
+{
+  "n_fotos": 1192,
+  "n_grupos": 119,
+  "solo_fondo": {
+    "balanced_accuracy_cv_por_grupo": 0.9251,
+    "permutacion_por_grupo_media": 0.3228,
+    "permutacion_p95": 0.439,
+    "matriz": [
+      [
+        415,
+        1,
+        0
+      ],
+      [
+        0,
+        305,
+        76
+      ],
+      [
+        0,
+        9,
+        386
+      ]
+    ]
+  },
+  "solo_racimo": {
+    "balanced_accuracy_cv_por_grupo": 0.8421,
+    "permutacion_por_grupo_media": 0.369,
+    "permutacion_p95": 0.5049,
+    "matriz": [
+      [
+        268,
+        148,
+        0
+      ],
+      [
+        23,
+        338,
+        20
+      ],
+      [
+        0,
+        2,
+        393
+      ]
+    ]
+  },
+  "fondo_rgb_medio_por_clase": {
+    "Pudricion Alta": [
+      0.423,
+      0.416,
+      0.403
+    ],
+    "Pudricion leve": [
+      0.355,
+      0.365,
+      0.348
+    ],
+    "Sano": [
+      0.187,
+      0.2,
+      0.193
+    ]
+  },
+  "racimo_rgb_medio_por_clase": {
+    "Pudricion Alta": [
+      0.436,
+      0.504,
+      0.402
+    ],
+    "Pudricion leve": [
+      0.342,
+      0.426,
+      0.315
+    ],
+    "Sano": [
+      0.203,
+      0.288,
+      0.191
+    ]
+  }
+}
