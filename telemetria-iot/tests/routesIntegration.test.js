@@ -111,6 +111,10 @@ test('upload revisable: HTTP 202 pero sí guarda imagen+análisis sin sensor', a
     assert.equal(result.body.resultado, null);
     assert.equal(guardados.length, 1);
     assert.equal(guardados[0].resultadoIA.estadoDecision, 'revision_manual');
+    // El servidor responde y borra el temporal justo despues (finally): se espera hasta 1 s.
+    for (let i = 0; i < 100 && await fs.stat(filename).then(() => true, () => false); i++) {
+      await new Promise(r => setTimeout(r, 10));
+    }
     await assert.rejects(fs.stat(filename), /ENOENT/); // borrada del disco
   } finally {
     await fs.rm(folder, {recursive:true,force:true});
