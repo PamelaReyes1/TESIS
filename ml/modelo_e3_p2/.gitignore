@@ -1,0 +1,8 @@
+__pycache__/
+*.keras
+*.npz
+*.bak
+02_mascaras/
+07_demostracion/capturas/
+07_demostracion/paneles/
+resultados_locales/

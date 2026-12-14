@@ -1,0 +1,2 @@
+# Los lanzadores de WSL/Linux deben conservar saltos de línea LF en Windows
+*.sh text eol=lf

@@ -1,0 +1,8 @@
+# Entorno con el que se entrenó y verificó E3_P2 (Python 3.12.3, Linux x86_64 / WSL Ubuntu)
+tensorflow==2.21.0
+keras==3.14.0
+numpy==2.4.4
+opencv-python-headless==5.0.0.93
+pandas==3.0.2
+scikit-learn==1.8.0
+matplotlib==3.10.8
