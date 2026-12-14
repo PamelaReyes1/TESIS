@@ -12,6 +12,12 @@ const DEFAULT_URL = 'https://servicio-ia-uvas.onrender.com';
 const DEFAULT_TIMEOUT_MS = 180000;
 const DEFAULT_MAX_BYTES = 8 * 1024 * 1024;
 
+// Servicio de IA elegido con INFERENCE_SERVICE. Para volver al anterior basta con cambiar esa variable.
+const SERVICIOS = {
+  efficientnetb0: { url: 'INFERENCE_API_URL', clave: 'INFERENCE_API_KEY', urlPredeterminada: DEFAULT_URL },
+  e3_p2: { url: 'INFERENCE_E3P2_API_URL', clave: 'INFERENCE_E3P2_API_KEY', urlPredeterminada: '' },
+};
+
 class InferenceError extends Error {
   constructor(message, statusCode = 502, code = 'INFERENCE_ERROR') {
     super(message);
@@ -80,6 +86,11 @@ function validarRespuestaIA(payload) {
     ? payload.motivos_revision.filter(x => typeof x === 'string').slice(0, 20)
     : [];
 
+  // Avisos de E3_P2 (p. ej. confianza_baja): acompañan a la clase, no la sustituyen.
+  const avisos = Array.isArray(payload.avisos)
+    ? payload.avisos.filter(x => typeof x === 'string').slice(0, 20)
+    : [];
+
   // Nunca insertamos una revisión manual como un estado fitosanitario confirmado.
   return {
     estadoUva: estado === 'aceptada' ? clasePropuesta : 'Revision manual',
@@ -90,20 +101,29 @@ function validarRespuestaIA(payload) {
     modelo,
     diagnostico: estado === 'aceptada' ? clasePropuesta : 'Revision manual',
     estadoDecision: estado,
-    motivosRevision: motivos,
+    motivosRevision: [...motivos, ...avisos],
     probabilidadesPct: payload.probabilidades_pct || {},
     detalleIA: payload,
   };
 }
 
-async function analizarImagenRemota(rutaImagen, { fetchImpl = globalThis.fetch } = {}) {
-  const endpoint = String(process.env.INFERENCE_API_URL || DEFAULT_URL).trim().replace(/\/+$/, '');
-  const key = process.env.INFERENCE_API_KEY;
-  if (!key) {
-    throw new InferenceError('Falta configurar INFERENCE_API_KEY en el backend Node.js', 503, 'MISSING_API_KEY');
+function servicioConfigurado(env = process.env) {
+  const nombre = String(env.INFERENCE_SERVICE || 'efficientnetb0').trim().toLowerCase();
+  const servicio = Object.hasOwn(SERVICIOS, nombre) ? SERVICIOS[nombre] : null;
+  if (!servicio) {
+    throw new InferenceError('INFERENCE_SERVICE debe ser efficientnetb0 o e3_p2', 503, 'BAD_INFERENCE_SERVICE');
   }
+  const endpoint = String(env[servicio.url] || servicio.urlPredeterminada).trim().replace(/\/+$/, '');
+  if (!endpoint) throw new InferenceError(`Falta configurar ${servicio.url} en el backend Node.js`, 503, 'BAD_API_URL');
+  const key = env[servicio.clave];
+  if (!key) throw new InferenceError(`Falta configurar ${servicio.clave} en el backend Node.js`, 503, 'MISSING_API_KEY');
+  return { nombre, endpoint, key };
+}
+
+async function analizarImagenRemota(rutaImagen, { fetchImpl = globalThis.fetch } = {}) {
+  const { endpoint, key } = servicioConfigurado();
   if (!/^https:\/\//i.test(endpoint) && !/^http:\/\/localhost(?::\d+)?$/i.test(endpoint) && !/^http:\/\/127\.0\.0\.1(?::\d+)?$/i.test(endpoint)) {
-    throw new InferenceError('INFERENCE_API_URL debe usar HTTPS', 503, 'BAD_API_URL');
+    throw new InferenceError('La URL del servicio de IA debe usar HTTPS', 503, 'BAD_API_URL');
   }
   const timeout = Number(process.env.INFERENCE_TIMEOUT_MS || DEFAULT_TIMEOUT_MS);
   if (!Number.isInteger(timeout) || timeout < 1000 || timeout > 600000) {
@@ -197,6 +217,7 @@ function estadoErrorInferencia(error) {
 }
 
 module.exports = {
+  servicioConfigurado,
   analizarImagenRemota,
   mapearClaseBD,
   validarRespuestaIA,

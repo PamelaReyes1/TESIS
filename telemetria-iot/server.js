@@ -7,6 +7,7 @@ const fs = require("fs");
 const { randomUUID, timingSafeEqual } = require("node:crypto");
 const { detectarMime } = require("./services/inferenceClient");
 const { guardarDiagnostico, normalizarHistorial } = require("./services/diagnosticosRepository");
+const { avisosDHT11 } = require("./services/contextoAmbiental");
 const {
     analizarImagenRemota,
     detallesPublicosIA,
@@ -383,7 +384,9 @@ function analizarImagen(rutaImagen, callback) {
 // =====================================================
 // GUARDAR IMAGEN + DIAGNÓSTICO (SIN EXIGIR SENSORES)
 // =====================================================
-async function procesarYGuardarImagen(rutaFisica, nombreArchivo, bytes) {
+// Solo las fotos de la ESP32-CAM se asocian con el DHT11: llegan segundos después de tomarse. Una foto subida
+// desde un móvil o una galería no tiene hora ni lugar de captura verificados.
+async function procesarYGuardarImagen(rutaFisica, nombreArchivo, bytes, { desdeCamara = false, recibidaEn = Date.now() } = {}) {
     // Validación del contenido real, no solo la extensión del archivo.
     const mime = detectarMime(bytes);
     const resultadoIA = await analizarImagenRemota(rutaFisica);
@@ -392,7 +395,8 @@ async function procesarYGuardarImagen(rutaFisica, nombreArchivo, bytes) {
         mime,
         resultadoIA,
         calcularRiesgo,
-        asociarMedicion: process.env.ASOCIAR_MEDICION_IMAGEN === 'true'
+        asociarMedicion: desdeCamara && process.env.ASOCIAR_MEDICION_IMAGEN === 'true',
+        recibidaEn
     });
     const revision = resultadoIA.estadoDecision === 'revision_manual';
     return {
@@ -412,6 +416,7 @@ async function procesarYGuardarImagen(rutaFisica, nombreArchivo, bytes) {
             riesgo: registro.riesgo,
             temperatura: registro.temperatura,
             humedad: registro.humedad,
+            ambiente: registro.ambiente,
             persistido: true,
             archivo: nombreArchivo,
             ruta: registro.ruta,
@@ -453,6 +458,7 @@ app.post('/imagenes-subir', upload.single('imagen'), async (req, res) => {
 // ESP32-CAM: acepta JPEG solo como respuesta a una orden remota activa.
 // La clave se verifica con el mismo middleware IoT ya utilizado en Render.
 app.post('/imagenes-directa', validarCamara, express.raw({ type: 'image/jpeg', limit: '8mb' }), async (req, res) => {
+    const recibidaEn = Date.now();
     const idOrden = Number(req.get('X-Capture-Id'));
     if (!Number.isSafeInteger(idOrden) || idOrden < 1) {
         return res.status(400).json({ mensaje: 'Falta X-Capture-Id de una orden de captura' });
@@ -476,7 +482,8 @@ app.post('/imagenes-directa', validarCamara, express.raw({ type: 'image/jpeg', l
         const nombreArchivo = `imagen-${Date.now()}-${randomUUID()}.jpg`;
         rutaFisica = path.join(carpetaImagenes, nombreArchivo);
         await fs.promises.writeFile(rutaFisica, req.body);
-        const respuesta = await procesarYGuardarImagen(rutaFisica, nombreArchivo, req.body);
+        const respuesta = await procesarYGuardarImagen(rutaFisica, nombreArchivo, req.body,
+            { desdeCamara: true, recibidaEn });
         await db.promise().query(
             `UPDATE ordenes_captura_esp32
              SET estado = 'completada', active_slot = NULL,
@@ -629,6 +636,9 @@ app.post('/mediciones', validarNodeMCU, (req, res) => {
     });
 });
 
+// Añade los avisos del DHT11 al leer; los valores guardados no cambian.
+const conAvisosSensor = m => ({ ...m, avisos_sensor: avisosDHT11(m.temperatura, m.humedad) });
+
 // =====================================================
 // CONSULTAR MEDICIONES
 // =====================================================
@@ -700,7 +710,7 @@ app.get(
 
 
                 return res.json(
-                    resultados
+                    resultados.map(conAvisosSensor)
                 );
 
             }
@@ -720,6 +730,7 @@ app.get('/imagenes', (_req, res) => {
         SELECT i.id_imagen, i.id_medicion, i.ruta_imagen,
                i.estado_uva, i.fecha_hora,
                m.temperatura, m.humedad,
+               TIMESTAMPDIFF(SECOND, i.fecha_hora, m.fecha_hora) AS diferencia_medicion_s,
                a.modelo_cnn, a.resultado, a.confianza, a.riesgo,
                a.estado_decision, a.clase_propuesta,
                a.motivos_revision, a.probabilidades_json,
@@ -803,7 +814,7 @@ app.get(
 
                 return res.json(
 
-                    resultado[0] || null
+                    resultado[0] ? conAvisosSensor(resultado[0]) : null
 
                 );
 
