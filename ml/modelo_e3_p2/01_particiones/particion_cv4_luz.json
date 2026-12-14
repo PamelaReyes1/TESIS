@@ -1,0 +1,126 @@
+{
+  "sha256_particion": "3b2233b1e015ca2847979dd4778342026bbddc58f88965a4188d3aab5d4d24db",
+  "motivo": "Partición P2 (11/12/2026): corrige un defecto de diseño de particion_cv4 (P1).\nEn P1 las 5 tomas de leve a oscuras (L_T013-T017, 79 fotos) caían TODAS en el pliegue 1, y la Sano oscura en 3-4:\nningún modelo se entrenó con 'leve oscura' antes de evaluarse con ella, así que C2 medía una combinación jamás vista.\nP2 reparte por separado las tomas oscuras y las iluminadas de leve y Sano en bloques contiguos entre los 4 pliegues.\nAlta y la exclusión de A_T010 no cambian. Unidad mínima: la toma. P1 se conserva intacta.",
+  "fotos_por_clase_luz_y_pliegue": {
+    "Pudricion Alta|iluminada": {
+      "1": 171,
+      "2": 121,
+      "3": 73,
+      "4": 52
+    },
+    "Pudricion leve|iluminada": {
+      "1": 72,
+      "2": 77,
+      "3": 96,
+      "4": 81
+    },
+    "Pudricion leve|oscura": {
+      "1": 21,
+      "2": 26,
+      "3": 15,
+      "4": 17
+    },
+    "Sano|iluminada": {
+      "1": 59,
+      "2": 67,
+      "3": 60,
+      "4": 61
+    },
+    "Sano|oscura": {
+      "1": 36,
+      "2": 40,
+      "3": 30,
+      "4": 42
+    }
+  },
+  "tomas_por_pliegue": {
+    "1": [
+      "A_T012",
+      "L_T013",
+      "L_T018",
+      "L_T019",
+      "L_T020",
+      "L_T021",
+      "L_T022",
+      "L_T023",
+      "L_T024",
+      "L_T025",
+      "L_T026",
+      "L_T027",
+      "S_T041",
+      "S_T042",
+      "S_T043",
+      "S_T044",
+      "S_T045",
+      "S_T046",
+      "S_T047",
+      "S_T048",
+      "S_T049",
+      "S_T050",
+      "S_T051",
+      "S_T078",
+      "S_T079",
+      "S_T080"
+    ],
+    "2": [
+      "A_T009",
+      "L_T014",
+      "L_T028",
+      "L_T029",
+      "S_T052",
+      "S_T053",
+      "S_T054",
+      "S_T055",
+      "S_T056",
+      "S_T057",
+      "S_T058",
+      "S_T074",
+      "S_T075",
+      "S_T076",
+      "S_T077"
+    ],
+    "3": [
+      "A_T008",
+      "A_T011",
+      "L_T015",
+      "L_T030",
+      "L_T031",
+      "S_T059",
+      "S_T060",
+      "S_T061",
+      "S_T062",
+      "S_T063",
+      "S_T064",
+      "S_T072",
+      "S_T073"
+    ],
+    "4": [
+      "A_T001",
+      "A_T002",
+      "A_T003",
+      "A_T004",
+      "A_T005",
+      "A_T006",
+      "A_T007",
+      "L_T016",
+      "L_T017",
+      "L_T032",
+      "L_T033",
+      "L_T034",
+      "L_T035",
+      "L_T036",
+      "L_T037",
+      "L_T038",
+      "L_T039",
+      "S_T040",
+      "S_T065",
+      "S_T066",
+      "S_T067",
+      "S_T068",
+      "S_T069",
+      "S_T070",
+      "S_T071",
+      "S_T081"
+    ]
+  }
+}

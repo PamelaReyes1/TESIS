@@ -1,0 +1,29 @@
+{
+  "fecha": "2026-12-11T10:12:57",
+  "args": {
+    "arq": "mobilenetv3large",
+    "entrada": "R",
+    "fondo": 0.5,
+    "normalizar_luz": false,
+    "nombre": "E3_P2",
+    "pliegues": "1,2,3,4",
+    "final": false,
+    "epocas1": 12,
+    "epocas2": 40,
+    "descongelar": 0.3,
+    "lote": 24,
+    "semilla": 2026,
+    "particion": "particion_cv4_luz",
+    "aug_captura": false
+  },
+  "clases": [
+    "Pudricion Alta",
+    "Pudricion leve",
+    "Sano"
+  ],
+  "sha256_particion": "3b2233b1e015ca2847979dd4778342026bbddc58f88965a4188d3aab5d4d24db",
+  "pesos_iniciales": "ImageNet (Keras) weights_mobilenet_v3_large_224_1.0_float_no_top_v2.h5",
+  "modelo_anterior_usado": false,
+  "tf": "2.21.0",
+  "semilla": 2026
+}

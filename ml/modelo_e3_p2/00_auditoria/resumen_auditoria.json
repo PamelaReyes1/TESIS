@@ -1,0 +1,121 @@
+{
+  "fecha": "2026-12-10T15:12:45",
+  "carpeta": "<DATOS>/dataset",
+  "archivos_no_jpg": [],
+  "fotos_por_clase": {
+    "Pudricion Alta": 418,
+    "Pudricion leve": 405,
+    "Sano": 395
+  },
+  "decodifican": 1218,
+  "resoluciones": [
+    {
+      "ancho": 640,
+      "alto": 480,
+      "n": 1218
+    }
+  ],
+  "duplicados_exactos": 0,
+  "intervalo": {
+    "Pudricion Alta": {
+      "min": "2026-10-22 03:04:52",
+      "max": "2026-10-22 06:33:24"
+    },
+    "Pudricion leve": {
+      "min": "2026-10-21 19:05:24",
+      "max": "2026-10-21 22:28:26"
+    },
+    "Sano": {
+      "min": "2026-10-21 15:31:22",
+      "max": "2026-10-21 19:03:54"
+    }
+  },
+  "delta_mediana_s": {
+    "Pudricion Alta": 30.0,
+    "Pudricion leve": 30.0,
+    "Sano": 30.0
+  },
+  "saltos_mayores_120s": {
+    "Sano": 1
+  },
+  "umbral_cambio_escena": 0.04,
+  "escenas_por_clase": {
+    "Pudricion Alta": 13,
+    "Pudricion leve": 10,
+    "Sano": 4
+  },
+  "grupos_visuales_por_clase": {
+    "Pudricion Alta": 13,
+    "Pudricion leve": 9,
+    "Sano": 4
+  },
+  "fotos_por_grupo": {
+    "Pudricion Alta": {
+      "min": 1.0,
+      "50%": 10.0,
+      "max": 171.0
+    },
+    "Pudricion leve": {
+      "min": 1.0,
+      "50%": 3.0,
+      "max": 309.0
+    },
+    "Sano": {
+      "min": 2.0,
+      "50%": 21.5,
+      "max": 350.0
+    }
+  },
+  "pares_phash_le6_entre_clases": 0,
+  "mediana_dif_consecutiva": 0.0024650224950164557,
+  "borrosas_p5": {
+    "Pudricion leve": 25,
+    "Sano": 36
+  },
+  "exposicion_extrema": {},
+  "medias_por_clase": {
+    "Pudricion Alta": {
+      "brillo": 108.7002,
+      "contraste": 43.4375,
+      "nitidez_lap": 23.2843,
+      "saturacion": 39.7898,
+      "r": 108.603,
+      "g": 109.8901,
+      "b": 102.8906,
+      "madera_borde": 0.0785,
+      "madera_total": 0.1161,
+      "oscuro_borde": 0.0826,
+      "blanco_borde": 0.0712,
+      "verde_centro": 0.2061
+    },
+    "Pudricion leve": {
+      "brillo": 93.7866,
+      "contraste": 28.201,
+      "nitidez_lap": 27.6714,
+      "saturacion": 41.2942,
+      "r": 91.4715,
+      "g": 95.9034,
+      "b": 89.0161,
+      "madera_borde": 0.0046,
+      "madera_total": 0.0087,
+      "oscuro_borde": 0.0982,
+      "blanco_borde": 0.0034,
+      "verde_centro": 0.2278
+    },
+    "Sano": {
+      "brillo": 52.3103,
+      "contraste": 20.6644,
+      "nitidez_lap": 28.0622,
+      "saturacion": 56.5155,
+      "r": 48.5144,
+      "g": 54.8841,
+      "b": 49.0662,
+      "madera_borde": 0.0113,
+      "madera_total": 0.032,
+      "oscuro_borde": 0.3516,
+      "blanco_borde": 0.0002,
+      "verde_centro": 0.3098
+    }
+  },
+  "fotos_con_madera_borde_gt20": {}
+}

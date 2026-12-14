@@ -1,0 +1,75 @@
+{
+  "modelo": "modelo_nuevo_mobilenetv3large_R_fondo_20261211.keras",
+  "sha256_modelo": "0306a7e1681d97f9ec7a3e14871ee57575ea1084a0e94108dd7db5d70a47fdfe",
+  "externo": {
+    "n": 70,
+    "accuracy": 0.4857142857142857,
+    "f1_macro": 0.39991664351208667,
+    "por_clase": {
+      "Pudricion Alta": {
+        "precision": 0.4473684210526316,
+        "recall": 0.7391304347826086,
+        "f1": 0.5573770491803278,
+        "n": 23
+      },
+      "Pudricion leve": {
+        "precision": 0.07142857142857142,
+        "recall": 0.16666666666666666,
+        "f1": 0.1,
+        "n": 6
+      },
+      "Sano": {
+        "precision": 0.8888888888888888,
+        "recall": 0.3902439024390244,
+        "f1": 0.5423728813559322,
+        "n": 41
+      }
+    },
+    "matriz_confusion": [
+      [
+        17,
+        5,
+        1
+      ],
+      [
+        4,
+        1,
+        1
+      ],
+      [
+        17,
+        8,
+        16
+      ]
+    ],
+    "ece": 0.321284019947052,
+    "brier": 0.8169864561107089,
+    "confianza_media": 0.7742713093757629,
+    "confianza_media_errores": 0.7650331258773804,
+    "ic95_accuracy": [
+      0.38028169014084506,
+      0.6000684931506849
+    ],
+    "ic95_f1_macro": [
+      0.3049551131928181,
+      0.5033570928823533
+    ]
+  },
+  "tiempos": [
+    {
+      "dispositivo": "/CPU:0",
+      "n": 20,
+      "mascara_ms_mediana": 537.8,
+      "modelo_ms_mediana": 68.7,
+      "modelo_ms_p90": 84.9
+    },
+    {
+      "dispositivo": "/GPU:0",
+      "n": 20,
+      "mascara_ms_mediana": 505.3,
+      "modelo_ms_mediana": 66.6,
+      "modelo_ms_p90": 71.6
+    }
+  ],
+  "tamano_modelo_mb": 31.0
+}
