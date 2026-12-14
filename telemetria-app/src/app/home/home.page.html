@@ -135,6 +135,7 @@
     <p *ngIf="ultimaMedicion" class="ultima-lectura">
       Última lectura registrada: {{ ultimaMedicion.fecha_hora || 'Sin fecha' }}
     </p>
+    <p *ngFor="let aviso of ultimaMedicion?.avisos_sensor" class="nota-ambiente nota-sensor">⚠️ {{ aviso }}</p>
 
     <!-- ========================================== -->
     <!-- SECCIÓN DE ANÁLISIS -->
@@ -282,10 +283,19 @@
 
         <!-- HTTP 202: resultado null y revisión manual requerida. -->
         <div *ngIf="estadoDecision === 'revision_manual'" class="aviso-inferencia aviso-inferencia-revision" role="status">
-          <strong>⚠️ Clasificación no concluyente</strong>
-          <p>La imagen requiere revisión manual. No se registró un diagnóstico definitivo en MySQL.</p>
-          <p *ngIf="clasePropuesta">Clase propuesta: <strong>{{ clasePropuesta }}</strong>.</p>
+          <strong>⚠️ Conviene revisarla a mano</strong>
+          <p>La clase mostrada es la que predijo el modelo, pero no superó los criterios de aceptación y se guardó como pendiente de revisión.</p>
         </div>
+        <div *ngIf="confianzaBaja" class="aviso-inferencia aviso-inferencia-revision" role="status">
+          <strong>⚠️ Confianza baja: conviene revisarla</strong>
+        </div>
+
+        <!-- PROBABILIDADES DE LAS TRES CLASES -->
+        <ul *ngIf="probabilidadesAnalisis.length" class="lista-probabilidades">
+          <li *ngFor="let p of probabilidadesAnalisis">
+            <span>{{ p.clase }}</span><strong>{{ p.valor | number:'1.1-1' }} %</strong>
+          </li>
+        </ul>
 
         <!-- CONFIANZA -->
 
@@ -379,6 +389,12 @@
           </div>
 
         </div>
+
+
+        <p *ngIf="ambienteAnalisis" class="nota-ambiente">
+          {{ ambienteAnalisis.mensaje || ('Medición a ' + ambienteAnalisis.diferencia_s + ' s de la foto. No interviene en la clase.') }}
+        </p>
+        <p *ngFor="let aviso of ambienteAnalisis?.avisos" class="nota-ambiente nota-sensor">⚠️ {{ aviso }}</p>
 
 
         <!-- ========================================== -->
@@ -498,11 +514,7 @@
 
           <span class="estado" [class.pendiente]="!imagen.resultado">
 
-            {{
-            imagen.estado_decision === 'revision_manual'
-                ? 'Revisión manual'
-                : (imagen.resultado || 'Pendiente')
-            }}
+            {{ claseDe(imagen) }}
 
           </span>
 
@@ -596,11 +608,7 @@
 
               <strong>
 
-                {{
-                imagen.estado_decision === 'revision_manual'
-                ? 'Revisión manual'
-                : (imagen.resultado || 'Pendiente')
-                }}
+                {{ claseDe(imagen) }}
 
               </strong>
 
@@ -638,6 +646,19 @@
 
 
         </div>
+
+
+        <ul *ngIf="probabilidadesDe(imagen).length" class="lista-probabilidades">
+          <li *ngFor="let p of probabilidadesDe(imagen)">
+            <span>{{ p.clase }}</span><strong>{{ p.valor | number:'1.1-1' }} %</strong>
+          </li>
+        </ul>
+
+        <p *ngIf="imagen.estado_decision === 'revision_manual' || tieneConfianzaBaja(imagen)" class="nota-ambiente nota-sensor">
+          ⚠️ {{ imagen.estado_decision === 'revision_manual' ? 'Pendiente de revisión manual' : 'Confianza baja: conviene revisarla' }}
+        </p>
+        <p *ngIf="imagen.ambiente?.mensaje" class="nota-ambiente">{{ imagen.ambiente.mensaje }}</p>
+        <p *ngFor="let aviso of imagen.ambiente?.avisos" class="nota-ambiente nota-sensor">⚠️ {{ aviso }}</p>
 
 
         <!-- ========================================== -->
@@ -681,7 +702,7 @@
 
         <div *ngIf="!imagen.riesgo" class="riesgo-pendiente">
 
-          {{ imagen.estado_decision === 'revision_manual' ? '⚪ Diagnóstico pendiente de revisión manual' : '⚪ Riesgo pendiente de análisis' }}
+          ⚪ Riesgo no estimado
 
         </div>
 

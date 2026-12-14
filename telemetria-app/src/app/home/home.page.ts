@@ -81,6 +81,9 @@ export class HomePage implements OnInit, OnDestroy {
   // Respuesta de la IA: "revision_manual" no es un diagnóstico confirmado.
   estadoDecision: string | undefined;
   clasePropuesta: string | undefined;
+  confianzaBaja = false;
+  probabilidadesAnalisis: { clase: string; valor: number }[] = [];
+  ambienteAnalisis: any = null;
   mensajeAnalisis: string | undefined;
   errorAnalisis: string | undefined;
   persistidoAnalisis: boolean | undefined;
@@ -485,6 +488,31 @@ export class HomePage implements OnInit, OnDestroy {
   // NORMALIZAR RESPUESTA NODE.JS / FASTAPI
   // ==========================================
 
+  /** Nombre de la clase del modelo. Se muestra siempre; la revisión manual es un aviso aparte. */
+  nombreClase(valor: string | null | undefined): string {
+    const clave = String(valor ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const nombres: Record<string, string> = {
+      'sano': 'Sano', 'sana': 'Sano',
+      'pudricion leve': 'Pudrición leve', 'con deterioro': 'Pudrición leve',
+      'pudricion alta': 'Pudrición alta', 'podrida': 'Pudrición alta',
+    };
+    return nombres[clave] ?? (valor || 'Pendiente');
+  }
+
+  claseDe(fila: any): string {
+    return this.nombreClase(fila?.clase_propuesta || fila?.resultado || fila?.estado_uva || fila?.diagnostico);
+  }
+
+  probabilidadesDe(fila: any): { clase: string; valor: number }[] {
+    return Object.entries(fila?.probabilidades_pct ?? {})
+      .filter(([, v]) => typeof v === 'number')
+      .map(([c, v]) => ({ clase: this.nombreClase(c), valor: v as number }));
+  }
+
+  tieneConfianzaBaja(fila: any): boolean {
+    return Array.isArray(fila?.motivos_revision) && fila.motivos_revision.includes('confianza_baja');
+  }
+
   private aplicarResultadoAnalisis(respuesta: any): void {
     const requiereRevision = respuesta?.estado_decision === 'revision_manual';
 
@@ -494,10 +522,11 @@ export class HomePage implements OnInit, OnDestroy {
     this.errorAnalisis = undefined;
     this.mensajeAnalisis = respuesta?.mensaje ?? undefined;
 
-    // En HTTP 202, "resultado" es null: no debemos mostrarlo como "Sano".
-    this.resultadoAnalisis = requiereRevision
-      ? 'Revisión manual'
-      : (respuesta?.resultado ?? respuesta?.estado_uva ?? respuesta?.diagnostico ?? 'Pendiente');
+    // La clase del modelo se muestra siempre; si requiere revisión, se añade un aviso.
+    this.resultadoAnalisis = this.claseDe(respuesta);
+    this.confianzaBaja = this.tieneConfianzaBaja(respuesta);
+    this.probabilidadesAnalisis = this.probabilidadesDe(respuesta);
+    this.ambienteAnalisis = respuesta?.ambiente ?? null;
 
     this.confianzaAnalisis = typeof respuesta?.confianza === 'number'
       ? respuesta.confianza
@@ -589,7 +618,7 @@ export class HomePage implements OnInit, OnDestroy {
 
 
           // HTTP 200 y HTTP 202 llegan por "next" en HttpClient.
-          // Mostrar revisión manual sin convertirla en diagnóstico definitivo.
+          // La revisión manual se muestra como aviso junto a la clase.
           this.aplicarResultadoAnalisis(respuesta);
 
           console.log(
@@ -760,6 +789,9 @@ export class HomePage implements OnInit, OnDestroy {
           this.aplicarResultadoAnalisis({
             estado_decision: nueva.estado_decision,
             clase_propuesta: nueva.clase_propuesta,
+            motivos_revision: nueva.motivos_revision,
+            probabilidades_pct: nueva.probabilidades_pct,
+            ambiente: nueva.ambiente,
             persistido: true,
             resultado: nueva.resultado,
             estado_uva: nueva.estado_uva,

@@ -707,3 +707,20 @@ grid-template-columns:1fr;
   color: #59645e;
   margin: 8px 4px 15px;
 }
+
+.lista-probabilidades {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+}
+.lista-probabilidades li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.nota-ambiente {
+  margin: 8px 0;
+  opacity: 0.85;
+  font-size: 13px;
+}
+.nota-sensor { color: #b7791f; opacity: 1; }
