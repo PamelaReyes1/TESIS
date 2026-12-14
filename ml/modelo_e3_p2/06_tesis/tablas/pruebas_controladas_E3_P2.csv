@@ -1,0 +1,7 @@
+prueba,valor,detalle
+C2 luz equiparada (exactitud balanceada leve/Sano oscuras),0.711,recall leve oscura 0.44 (n=79); Sano oscura 0.98 (n=148)
+C3 estabilidad ante 8 fondos (misma predicción en todos),0.666,proporción de fotos
+C3 sigue la clase del fondo donante,0.103,"umbral pre-registrado 0,10"
+C4 estabilidad ante re-iluminación,0.835,
+C5 atribución Grad-CAM dentro del racimo,0.446,fracción media
+Confianza media con solo el fondo (racimo borrado),0.801,la escena aún aporta información

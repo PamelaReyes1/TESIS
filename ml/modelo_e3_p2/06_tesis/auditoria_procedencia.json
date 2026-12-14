@@ -1,0 +1,161 @@
+{
+  "archivos_en_carpeta_dataset": 1218,
+  "extensiones": {
+    ".jpg": 1218
+  },
+  "subcarpetas": {
+    "Pudricion Alta": 418,
+    "Pudricion leve": 405,
+    "Sano": 395
+  },
+  "inventariadas": 1218,
+  "excluidas": {
+    "mano en la escena (objeto extraño)": 1
+  },
+  "usadas_en_E3_P2": 1217,
+  "nombres_con_patron_de_captura": 1218,
+  "nombres_con_indicios_de_aumento": [],
+  "resoluciones": {
+    "640x480": 1218
+  },
+  "sha256_duplicados_exactos": 0,
+  "sesiones": {
+    "Pudricion Alta": {
+      "n": 418,
+      "inicio": "2026-10-22 03:04:52",
+      "fin": "2026-10-22 06:33:24",
+      "tomas": 12,
+      "intervalo_mediano_s": 30.0
+    },
+    "Pudricion leve": {
+      "n": 405,
+      "inicio": "2026-10-21 19:05:24",
+      "fin": "2026-10-21 22:28:26",
+      "tomas": 27,
+      "intervalo_mediano_s": 30.0
+    },
+    "Sano": {
+      "n": 395,
+      "inicio": "2026-10-21 15:31:22",
+      "fin": "2026-10-21 19:03:54",
+      "tomas": 42,
+      "intervalo_mediano_s": 30.0
+    }
+  },
+  "pares_phash_le0": {
+    "total": 13797,
+    "misma_toma": 13797,
+    "otra_toma_mismo_pliegue": 0,
+    "entre_pliegues": 0,
+    "entre_pliegues_y_clases": 0
+  },
+  "pares_phash_le4": {
+    "total": 28052,
+    "misma_toma": 27230,
+    "otra_toma_mismo_pliegue": 462,
+    "entre_pliegues": 360,
+    "entre_pliegues_y_clases": 0
+  },
+  "pares_phash_le8": {
+    "total": 34562,
+    "misma_toma": 28958,
+    "otra_toma_mismo_pliegue": 1496,
+    "entre_pliegues": 4108,
+    "entre_pliegues_y_clases": 30
+  },
+  "ejemplos_pares_entre_pliegues": [
+    {
+      "a": "uva_2026-10-21_18-20-54_402247.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-40-54_576523.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-20-54_402247.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-41-24_585731.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-20-54_402247.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-41-54_596273.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-20-54_402247.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-42-24_596993.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-20-54_402247.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-42-54_598039.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-20-54_402247.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-43-24_600939.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-20-54_402247.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-43-54_602761.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-20-54_402247.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-44-24_597532.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-20-54_402247.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-44-54_608559.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-20-54_402247.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-45-24_608411.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-21-24_419098.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-40-54_576523.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    },
+    {
+      "a": "uva_2026-10-21_18-21-24_419098.jpg",
+      "toma_a": "S_T073",
+      "b": "uva_2026-10-21_18-41-24_585731.jpg",
+      "toma_b": "S_T077",
+      "dist": 2
+    }
+  ],
+  "toma_en_un_solo_pliegue": true,
+  "fronteras_entre_tomas_consecutivas_de_pliegue_distinto": 19,
+  "externas": {
+    "n": 70,
+    "sha256_compartidos_con_dataset": 0,
+    "distancia_phash_minima_al_dataset": 16,
+    "externas_con_distancia_le8": 0
+  },
+  "banco_fondos": "120 recortes: mesas vacías (mediana enmascarada de 1 foto por toma de cada sesión, todas las tomas) + fondos sintéticos; no contiene uvas ni fotos externas"
+}

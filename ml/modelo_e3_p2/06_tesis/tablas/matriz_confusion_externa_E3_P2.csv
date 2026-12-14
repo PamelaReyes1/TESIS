@@ -1,0 +1,4 @@
+,pred Pudrición alta,pred Pudrición leve,pred Sano
+real Pudrición alta,17,5,1
+real Pudrición leve,4,1,1
+real Sano,17,8,16

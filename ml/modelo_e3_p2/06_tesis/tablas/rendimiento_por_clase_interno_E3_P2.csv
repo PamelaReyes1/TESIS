@@ -1,0 +1,4 @@
+clase,n,precision,recall,f1
+Pudrición alta,417,0.963,0.938,0.95
+Pudrición leve,405,0.907,0.84,0.872
+Sano,395,0.862,0.952,0.905

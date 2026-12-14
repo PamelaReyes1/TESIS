@@ -1,0 +1,17 @@
+toma,clase,pliegue,n,errores,predicho_mas_frecuente_en_error,confianza_media_en_error,tasa_error
+L_T014,Pudricion leve,2,26,26,Sano,0.775,1.0
+L_T026,Pudricion leve,1,47,15,Pudricion Alta,0.72,0.319
+A_T011,Pudricion Alta,3,13,13,Pudricion leve,0.668,1.0
+L_T016,Pudricion leve,4,11,11,Sano,0.691,1.0
+S_T050,Sano,1,9,9,Pudricion leve,0.719,1.0
+A_T005,Pudricion Alta,4,25,9,Sano,0.507,0.36
+S_T053,Sano,2,9,7,Pudricion leve,0.521,0.778
+L_T017,Pudricion leve,4,6,6,Sano,0.851,1.0
+L_T039,Pudricion leve,4,4,3,Sano,0.638,0.75
+S_T075,Sano,2,11,3,Pudricion leve,0.537,0.273
+L_T018,Pudricion leve,1,5,2,Sano,0.651,0.4
+A_T003,Pudricion Alta,4,2,2,Pudricion leve,0.831,1.0
+L_T015,Pudricion leve,3,15,1,Sano,0.526,0.067
+A_T004,Pudricion Alta,4,1,1,Pudricion leve,0.633,1.0
+A_T001,Pudricion Alta,4,2,1,Sano,0.449,0.5
+L_T020,Pudricion leve,1,1,1,Sano,0.556,1.0

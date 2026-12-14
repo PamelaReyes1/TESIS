@@ -1,0 +1,135 @@
+{
+  "archivos": {
+    "modelo": {
+      "ruta": "03_experimentos/final/FINAL_E3_P2/modelo_nuevo_mobilenetv3large_R_fondo_20261211.keras",
+      "existe": true,
+      "bytes": 32475858,
+      "sha256": "0306a7e1681d97f9ec7a3e14871ee57575ea1084a0e94108dd7db5d70a47fdfe"
+    },
+    "configuracion": {
+      "ruta": "03_experimentos/final/FINAL_E3_P2/configuracion.json",
+      "existe": true,
+      "bytes": 872,
+      "sha256": null
+    },
+    "historial": {
+      "ruta": "03_experimentos/final/FINAL_E3_P2/historial.json",
+      "existe": true,
+      "bytes": 886,
+      "sha256": null
+    },
+    "particion_P2_csv": {
+      "ruta": "01_particiones/particion_cv4_luz.csv",
+      "existe": true,
+      "bytes": 892059,
+      "sha256": "89d152ca91c6314a37fbc4479a80328b2b642303ac620f37e6cfd6c4dafd2469"
+    },
+    "particion_P2_json": {
+      "ruta": "01_particiones/particion_cv4_luz.json",
+      "existe": true,
+      "bytes": 2534,
+      "sha256": null
+    },
+    "preregistro": {
+      "ruta": "05_diagnostico/PREREGISTRO_P2.md",
+      "existe": true,
+      "bytes": 2476,
+      "sha256": null
+    },
+    "oof_cv": {
+      "ruta": "03_experimentos/cv/E3_P2/predicciones_fuera_de_pliegue.csv",
+      "existe": true,
+      "bytes": 177295,
+      "sha256": "850d616a5e068011da81dcb2d3e479d9fc57a8686e86919459fe53ec28c08ae7"
+    },
+    "metricas_cv": {
+      "ruta": "03_experimentos/cv/E3_P2/metricas.json",
+      "existe": true,
+      "bytes": 6839,
+      "sha256": null
+    },
+    "metricas_externo": {
+      "ruta": "04_evaluacion/final/FINAL_E3_P2/metricas_final.json",
+      "existe": true,
+      "bytes": 1614,
+      "sha256": null
+    },
+    "pred_externo": {
+      "ruta": "04_evaluacion/final/FINAL_E3_P2/predicciones_externo.csv",
+      "existe": true,
+      "bytes": 16729,
+      "sha256": "f3b5e998ea36a08350a9cdf616ac47a6e1b2d33a62d95e895add1778c1261835"
+    },
+    "codigo_preprocesado": {
+      "ruta": "scripts/comun_nuevo.py",
+      "existe": true,
+      "bytes": 4324,
+      "sha256": "7555a17d641f4307c204ba956cf5b97dbb8a6b4217d3599ee40e10f05e7ae466"
+    },
+    "codigo_prediccion": {
+      "ruta": "scripts/predecir_nuevo.py",
+      "existe": true,
+      "bytes": 2339,
+      "sha256": "5eb288395ede9560f23397c7d5077ed7fbffbdd4fcf098c2dfb73ba1994e9309"
+    },
+    "codigo_entrenamiento": {
+      "ruta": "scripts/entrenar_cv.py",
+      "existe": true,
+      "bytes": 14355,
+      "sha256": "ef0333b2ecfbdf99efbf18f382a890ca76195e818ebe52b6e304df97b13a91ec"
+    },
+    "pesos_imagenet": {
+      "ruta": "~/.keras/models/weights_mobilenet_v3_large_224_1.0_float_no_top_v2.h5",
+      "existe": true,
+      "bytes": 12683000,
+      "sha256": "88252c55061fd4434ccc4c37fd7bb71c8832e9453190e4d8326a7adf58577411"
+    }
+  },
+  "sha256_coincide_con_configuracion": true,
+  "sha256_particion_coincide": true,
+  "configuracion": {
+    "args": {
+      "arq": "mobilenetv3large",
+      "entrada": "R",
+      "fondo": 0.5,
+      "normalizar_luz": false,
+      "nombre": "FINAL_E3_P2",
+      "pliegues": "1,2,3,4",
+      "final": true,
+      "epocas1": 12,
+      "epocas2": 5,
+      "descongelar": 0.3,
+      "lote": 24,
+      "semilla": 2026,
+      "particion": "particion_cv4_luz",
+      "aug_captura": false
+    },
+    "pesos_iniciales": "ImageNet (Keras) weights_mobilenet_v3_large_224_1.0_float_no_top_v2.h5",
+    "modelo_anterior_usado": false,
+    "tf": "2.21.0",
+    "semilla": 2026,
+    "fecha": "2026-12-11T11:12:31"
+  },
+  "modelo": {
+    "entrada": [
+      null,
+      224,
+      224,
+      3
+    ],
+    "salida": [
+      null,
+      3
+    ],
+    "parametros": 2999235,
+    "capa_final": "softmax",
+    "keras": "3.14.0"
+  },
+  "recarga": {
+    "n": 70,
+    "max_dif_probabilidad": 1.1920928955078125e-07,
+    "misma_clase": 70,
+    "suma_softmax_ok": true
+  },
+  "todo_correcto": true
+}

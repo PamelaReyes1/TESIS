@@ -1,0 +1,124 @@
+{
+  "consultado_utc": "Fri, 11 Dec 2026 16:46:45 GMT",
+  "imagenes": 35,
+  "con_medicion_asociada": 26,
+  "mostradas_como_revision_manual": 18,
+  "mediciones_en_lista": 50,
+  "rango_lista": [
+    "2026-11-30T06:42:30.000Z",
+    "2026-12-11T15:34:39.000Z"
+  ],
+  "humedad_fuera_rango_DHT11": 50,
+  "humedad_cero": 2,
+  "temperatura_rango": [
+    0.3,
+    30.9
+  ],
+  "asociaciones": [
+    {
+      "id_imagen": 35,
+      "fecha_hora_imagen_bd": "2026-12-11T15:33:33.000Z",
+      "id_medicion_asociada": 10579.0,
+      "diferencia_s_asociada": -24,
+      "regla_propuesta": "asociar id 10580 (Δ +6 s)"
+    },
+    {
+      "id_imagen": 34,
+      "fecha_hora_imagen_bd": "2026-12-10T05:58:28.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -860156,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 33,
+      "fecha_hora_imagen_bd": "2026-12-10T05:57:57.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -860125,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 32,
+      "fecha_hora_imagen_bd": "2026-12-10T05:56:59.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -860067,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 31,
+      "fecha_hora_imagen_bd": "2026-12-10T05:56:04.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -860012,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 30,
+      "fecha_hora_imagen_bd": "2026-12-10T05:54:24.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -859912,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 29,
+      "fecha_hora_imagen_bd": "2026-12-10T05:52:05.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -859773,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 28,
+      "fecha_hora_imagen_bd": "2026-12-10T05:50:38.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -859686,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 27,
+      "fecha_hora_imagen_bd": "2026-12-10T05:46:37.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -859445,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 26,
+      "fecha_hora_imagen_bd": "2026-12-10T05:43:04.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -859232,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 25,
+      "fecha_hora_imagen_bd": "2026-12-10T05:42:07.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -859175,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 24,
+      "fecha_hora_imagen_bd": "2026-12-10T05:41:09.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -859117,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 23,
+      "fecha_hora_imagen_bd": "2026-12-10T05:40:26.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -859074,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 22,
+      "fecha_hora_imagen_bd": "2026-12-10T05:39:11.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -858999,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    },
+    {
+      "id_imagen": 21,
+      "fecha_hora_imagen_bd": "2026-12-10T05:37:17.000Z",
+      "id_medicion_asociada": 10573.0,
+      "diferencia_s_asociada": -858885,
+      "regla_propuesta": "sin medición (ninguna en ±60 s)"
+    }
+  ]
+}
